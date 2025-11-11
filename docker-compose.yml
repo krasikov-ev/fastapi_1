@@ -1,0 +1,29 @@
+services:
+
+  db:
+    image: postgres:15-alpine
+    ports:
+      - "5434:5434"
+    environment:
+      POSTGRES_USER:  ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-fastapi}"]
+      interval: 10s
+      timeout: 35s
+      retries: 5
+      start_period: 30s
+   
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+        db:
+          condition: service_healthy 
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD} 
+      POSTGRES_DB: ${POSTGRES_DB:-fastapi}
+      POSTGRES_HOST: db

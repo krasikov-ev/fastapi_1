@@ -1,0 +1,130 @@
+### Базовый URL
+@base_url = http://localhost:8000
+
+### 1. Создание объявления
+POST {{base_url}}/advertisement
+Content-Type: application/json
+
+{
+  "title": "Продам ноутбук HP",
+  "description": "Отл3ичное состояние, 2023 года. Intel i7, 16GB RAM, 512GB SSD",
+  "owner": "Иван Иванов",
+  "price": 1500.50
+}
+
+### 2. Создание второго объявления
+POST {{base_url}}/advertisement
+Content-Type: application/json
+
+{
+  "title": "Куплю iPhone 13",
+  "description": "Ищу iPhone 13 в хорошем состоянии. Бюджет до 500$",
+  "owner": "Петр Петров",
+  "price": 500.00
+}
+
+### 3. Создание третьего объявления
+POST {{base_url}}/advertisement
+Content-Type: application/json
+
+{
+  "title": "Продам диван",
+  "description": "Угловой диван, почти новый. Цвет серый, размер 2.5м",
+  "owner": "Мария Сидорова",
+  "price": 300.75
+}
+
+### 4. Получение всех объявлений
+GET {{base_url}}/advertisement
+
+### 5. Получение объявления по ID
+GET {{base_url}}/advertisement/1
+
+### 6. Поиск по заголовку
+GET {{base_url}}/advertisement?title=Продам диван
+
+### 7. Поиск по автору
+GET {{base_url}}/advertisement?owner=Иван
+
+### 8. Поиск по диапазону цен
+GET {{base_url}}/advertisement?min_price=100&max_price=1000
+
+### 9. Поиск по описанию
+GET {{base_url}}/advertisement?description=iPhone
+
+### 10. Комбинированный поиск
+GET {{base_url}}/advertisement?title=диван&min_price=200
+
+### 11. Обновление объявления (только цена)
+PATCH {{base_url}}/advertisement/1
+Content-Type: application/json
+
+{
+  "price": 1400.00
+}
+
+### 12. Обновление объявления (несколько полей)
+PATCH {{base_url}}/advertisement/2
+Content-Type: application/json
+
+{
+  "title": "Куплю iPhone 13 Pro",
+  "description": "Ищу iPhone 13 Pro в отличном состоянии. Бюджет увеличен",
+  "price": 600.00
+}
+
+### 13. Проверка обновления
+GET {{base_url}}/advertisement/1
+
+### 14. Удаление объявления
+DELETE {{base_url}}/advertisement/3
+
+### 15. Проверка что объявление удалено (должна быть ошибка 404)
+GET {{base_url}}/advertisement/3
+
+### 16. Получение всех объявлений после операций
+GET {{base_url}}/advertisement
+
+### 17. Тест валидации - слишком длинный заголовок
+POST {{base_url}}/advertisement
+Content-Type: application/json
+
+{
+  "title": "Очень длинный заголовок который превышает лимит в пятьдесят символов точно",
+  "description": "Описание",
+  "owner": "Тест",
+  "price": 100.00
+}
+
+### 18. Тест валидации - отрицательная цена
+POST {{base_url}}/advertisement
+Content-Type: application/json
+
+{
+  "title": "Тест отрицательной цены",
+  "description": "Описание",
+  "owner": "Тест",
+  "price": -100.00
+}
+
+### 19. Тест валидации - пустой заголовок
+POST {{base_url}}/advertisement
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "Описание",
+  "owner": "Тест",
+  "price": 100.00
+}
+
+### 20. Тест валидации - слишком длинный автор
+POST {{base_url}}/advertisement
+Content-Type: application/json
+
+{
+  "title": "Нормальный заголовок",
+  "description": "Описание",
+  "owner": "Очень длинное имя автора которое точно превышает лимит в семьдесят пять символов и должно вызвать ошибку валидации",
+  "price": 100.00
+}
